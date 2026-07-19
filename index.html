@@ -318,6 +318,34 @@
   }
   .course-cta-foot .btn-primary { width: 100%; text-align: center; }
 
+  .share-box {
+    background: var(--bg-soft);
+    border: 1.5px solid var(--border);
+    border-radius: var(--radius);
+    padding: 1.4rem 1.5rem;
+    margin-bottom: 1.75rem;
+  }
+  .share-box-label {
+    font-size: 0.8rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    color: var(--muted);
+    margin-bottom: 0.7rem;
+  }
+  .share-box-text {
+    font-size: 0.88rem;
+    color: var(--text);
+    line-height: 1.75;
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 0.9rem 1rem;
+    margin-bottom: 1rem;
+    white-space: pre-wrap;
+    word-break: break-word;
+  }
+  .share-btn.copied { background: #10bf7a !important; color: #fff !important; }
+
   .result-actions { text-align: center; }
 
   footer {
@@ -423,6 +451,13 @@
       <div class="course-cta-foot">
         <a class="btn-primary" href="https://publicareer.kaik.io/courses/publicareer" target="_blank" rel="noopener">前往課程頁面 →</a>
       </div>
+    </div>
+
+    <div class="share-box">
+      <div class="share-box-label">分享給朋友</div>
+      <div class="share-box-text" id="shareText">原來公務員也可以有很多不同的人生階段與發展軌跡，依據每個人的個性跟人生價值觀，可以找到最適合的機關或商調發展軌跡，我測完了！蠻有趣的，分享給你玩~
+https://publicareer-code.github.io/publicareer/</div>
+      <button class="btn-primary share-btn" id="shareBtn" onclick="copyShareText()" style="width:100%">複製分享文字</button>
     </div>
 
     <div class="result-actions">
@@ -665,6 +700,39 @@ function showResult() {
       });
     });
   });
+}
+
+function copyShareText() {
+  const text = document.getElementById('shareText').innerText;
+  const btn = document.getElementById('shareBtn');
+
+  function done() {
+    const original = '複製分享文字';
+    btn.textContent = '已複製！貼到限動或社群吧';
+    btn.classList.add('copied');
+    setTimeout(() => {
+      btn.textContent = original;
+      btn.classList.remove('copied');
+    }, 2200);
+  }
+
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(text).then(done).catch(() => fallbackCopy(text, done));
+  } else {
+    fallbackCopy(text, done);
+  }
+}
+
+function fallbackCopy(text, cb) {
+  const ta = document.createElement('textarea');
+  ta.value = text;
+  ta.style.position = 'fixed';
+  ta.style.opacity = '0';
+  document.body.appendChild(ta);
+  ta.select();
+  try { document.execCommand('copy'); } catch (e) {}
+  document.body.removeChild(ta);
+  cb();
 }
 
 function resetQuiz() {
